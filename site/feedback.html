@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>意见反馈 — Scout</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#f5faf8; --card:#ffffff; --line:#dfeae6; --text:#17324d; --muted:#7a94a8; --blue:#2f7fd1; --green:#2fa982; --grad:linear-gradient(120deg,#2fa982,#2f7fd1)}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;height:62px}
+  .logo{font-size:18px;font-weight:600}
+  .back{margin-left:auto;font-size:13px;color:var(--muted)}
+  .hero{text-align:center;padding:64px 24px 34px}
+  .hero h1{font-size:32px}
+  .hero p{color:var(--muted);margin-top:12px;font-size:14.5px}
+  .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:32px;margin-bottom:20px}
+  .card h2{font-size:18px;margin-bottom:14px}
+  .card p{font-size:13.5px;color:var(--muted);line-height:1.85}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:14px;cursor:pointer;margin-top:20px}
+  .btn:hover{filter:brightness(1.1)}
+  .note{font-size:12px;color:#7a94a8;margin-top:14px}
+  footer{text-align:center;padding:30px;color:#8aa0b2;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">Scout · 反馈</div><a class="back" href="index.html">← 返回官网</a></div></header>
+
+<div class="hero">
+  <h1>告诉我们哪里可以更好</h1>
+  <p>Bug、建议、想要的功能，都欢迎提交。反馈公开可见，用户无需注册。</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>提交反馈</h2>
+    <p>点击下面按钮将跳转到 GitHub Issues（公开问题跟踪），预填了反馈模板。你可以<b>匿名提交</b>——无需注册 GitHub 账号即可发帖。所有反馈公开可见，方便其他用户查看进展。</p>
+    <a class="btn" href="https://github.com/ljw1234100/scout-browser/issues/new?template=feedback.yml" target="_blank" rel="noopener">提交反馈 →</a>
+    <div class="note">如果没有 GitHub 账号，点击后会提示登录；可选择用邮箱临时注册，或直接把问题发到下方邮箱。</div>
+  </div>
+
+  <div class="card">
+    <h2>查看已有反馈</h2>
+    <p>所有已知问题和功能建议都在公开议题列表，可搜索是否已有人提出。</p>
+    <a class="btn" href="https://github.com/ljw1234100/scout-browser/issues" target="_blank" rel="noopener">浏览反馈列表 →</a>
+  </div>
+
+  <div class="card">
+    <h2>邮箱反馈（无需任何账号）</h2>
+    <p>如果不想用 GitHub，直接发邮件即可。<b>反馈邮箱将在部署时填写</b>，届时会替换这里的占位文字。我们会阅读每一封来信。</p>
+  </div>
+</div>
+
+<footer>Scout · 个人开发者作品 · AI 替你先探路</footer>
+</body>
+</html>

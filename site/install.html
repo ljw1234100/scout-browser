@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>下载 Scout — AI 替你先探路</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#f5faf8; --card:#ffffff; --line:#dfeae6; --text:#17324d; --muted:#7a94a8; --blue:#2f7fd1; --green:#2fa982; --grad:linear-gradient(120deg,#2fa982,#2f7fd1)}
+  body { background: var(--bg); color: var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width: 1080px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; height:62px; }
+  .logo { font-size:18px; font-weight:600; }
+  .logo b { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .back { margin-left:auto; font-size:13px; color:var(--muted); }
+  .back:hover { color:var(--text); }
+
+  .hero { text-align:center; padding:56px 24px 30px; }
+  .hero h1 { font-size:34px; font-weight:650; }
+  .hero p { color:var(--muted); margin-top:10px; font-size:14.5px; }
+  .steps { display:flex; justify-content:center; gap:8px; margin-top:26px; }
+  .step-dot { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .step-dot i { width:24px; height:24px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-style:normal; font-size:11px; }
+  .step-dot.active { color:var(--blue); }
+  .step-dot.active i { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .step-dot.done i { background:rgba(77,159,255,.2); border-color:var(--blue); color:var(--blue); }
+  .step-line { width:36px; height:1px; background:var(--line); align-self:center; }
+
+  .panel { max-width:760px; margin:12px auto 60px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  .panel-view { min-height:300px; padding:38px; }
+  .slide { display:none; }
+  .slide.active { display:block; animation:fade .35s ease; }
+  @keyframes fade { from{transform:translateY(8px)} to{transform:none} }
+  .slide-icon { width:64px; height:64px; border-radius:16px; background:rgba(77,159,255,.12); display:grid; place-items:center; margin-bottom:20px; }
+  .slide-icon svg { width:34px; height:34px; stroke:var(--blue); }
+  .slide h2 { font-size:24px; margin-bottom:10px; }
+  .slide p { color:var(--muted); font-size:14px; max-width:560px; }
+  .slide ul { list-style:none; margin-top:18px; }
+  .slide li { display:flex; align-items:flex-start; gap:10px; padding:8px 0; font-size:13.5px; color:var(--muted); }
+  .slide li b { color:var(--text); font-weight:500; }
+  .slide li i { color:var(--blue); font-style:normal; }
+  .slide img { max-width:100%; border:1px solid var(--line); border-radius:12px; margin-top:20px; display:block; }
+  .hash-box { margin-top:18px; padding:14px; border:1px solid var(--line); border-radius:10px; background:rgba(25,70,90,.05); font-family:Consolas,monospace; font-size:11.5px; word-break:break-all; color:var(--muted); }
+  .warn { margin-top:16px; padding:14px 16px; border-left:3px solid #ffbd44; background:rgba(255,189,68,.08); font-size:12.5px; color:#8a6a20; line-height:1.8; }
+
+  .panel-foot { display:flex; align-items:center; gap:12px; padding:18px 38px; border-top:1px solid var(--line); background:rgba(25,70,90,.04); }
+  .foot-note { font-size:12px; color:var(--muted); }
+  .btn { border:none; border-radius:10px; padding:12px 28px; font-size:14px; font-weight:500; cursor:pointer; transition:transform .15s,filter .15s; }
+  .btn:hover { transform:translateY(-2px); filter:brightness(1.1); }
+  .btn-primary { background:var(--grad); color:#fff; }
+  .btn-ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .spacer { margin-left:auto; }
+  .spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; vertical-align:-2px; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  footer { text-align:center; padding:26px; color:#8aa0b2; font-size:12px; }
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <div class="logo">Scout <b>· 下载</b></div>
+  <a class="back" href="index.html">← 返回官网</a>
+</div></header>
+
+<div class="hero">
+  <h1>下载 Scout 1.0.0</h1>
+  <p>用一分钟了解它，再决定要不要装。整个过程不收集你任何信息。</p>
+  <div class="steps">
+    <span class="step-dot active" data-s="0"><i>1</i>介绍</span><span class="step-line"></span>
+    <span class="step-dot" data-s="1"><i>2</i>功能</span><span class="step-line"></span>
+    <span class="step-dot" data-s="2"><i>3</i>准备</span><span class="step-line"></span>
+    <span class="step-dot" data-s="3"><i>4</i>下载</span>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-view">
+
+    <div class="slide active" data-slide="0">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="13" r="7.5"/><circle cx="18.2" cy="5.8" r="2.6" fill="currentColor" stroke="none"/></svg></div>
+      <h2>你好，我是 Scout</h2>
+      <p>一个把"AI 聊天"变成"AI 替你干活"的浏览器。说一句话，Atlas 模型会自己打开网页、观察内容、点击操作，把结果交给你。</p>
+      <ul>
+        <li><i>✓</i><span><b>完全免费</b> — 个人开发者作品，无广告、无捆绑、无内购</span></li>
+        <li><i>✓</i><span><b>隐私优先</b> — 收藏夹、设置、任务记录全部只存本机</span></li>
+        <li><i>✓</i><span><b>自动更新</b> — 新版本通过 GitHub Releases 自动推送</span></li>
+      </ul>
+    </div>
+
+    <div class="slide" data-slide="1">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+      <h2>它能替你做什么</h2>
+      <ul>
+        <li><i>1</i><span><b>侦察网页</b> — 自动打开、阅读、定位元素，不靠猜</span></li>
+        <li><i>2</i><span><b>执行任务</b> — 搜索比价、资料搜集、竞品对比一句话完成</span></li>
+        <li><i>3</i><span><b>过程可见</b> — 思考/工具/输出按时间顺序展示，随时回看</span></li>
+        <li><i>4</i><span><b>桌宠陪伴</b> — 线条小狗显示进度，可摸头喂食</span></li>
+      </ul>
+      <img src="assets/workbench.png" alt="Scout 工作台" />
+    </div>
+
+    <div class="slide" data-slide="2">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+      <h2>安装前，请了解两件事</h2>
+      <div class="warn">
+        <b>① 无 Windows 代码签名</b><br>
+        安装包未经数字签名（个人开发者未购买签名证书，费用高昂）。Windows SmartScreen 会提示"未知发布者"，这是正常现象，不是病毒。请选择「更多信息 → 仍要运行」。
+      </div>
+      <div class="warn" style="border-color:var(--blue);background:rgba(77,159,255,.08);color:#2f7fd1">
+        <b>② 需要 opencode</b><br>
+        Scout 使用本机 opencode 调用免费模型。安装后首次启动会自动检测：未安装会静默安装，版本过低会自动升级。你无需手动操作。
+      </div>
+      <p style="margin-top:18px">下载后可用官网提供的 SHA-256 校验值确认文件完整未被篡改。</p>
+    </div>
+
+    <div class="slide" data-slide="3">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v14M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+      <h2>准备下载</h2>
+      <p>安装包约 95 MB（含桌宠素材），Windows 10/11 x64。下载为 GitHub Releases 直链。</p>
+      <div class="hash-box" id="hash-box">SHA-256: 3db9ec190e614d3b05cbb63a54a9febec27d9fabfbdb536c73f1b02c191ccf73<br>文件名: Scout-1.0.0-Setup-x64.exe · 大小: 89325702 字节</div>
+      <p style="margin-top:14px;font-size:12.5px">如浏览器拦截下载，请允许并保持网络连接。</p>
+    </div>
+
+  </div>
+  <div class="panel-foot">
+    <span class="foot-note" id="foot-note">第 1 步 / 共 4 步</span>
+    <button class="btn btn-ghost" id="btn-prev" style="display:none">上一步</button>
+    <button class="btn btn-primary spacer" id="btn-next">下一步</button>
+  </div>
+</div>
+
+<footer>Scout · 个人开发者作品 · AI 替你先探路</footer>
+
+<script>
+  let cur = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.step-dot');
+  const prev = document.getElementById('btn-prev');
+  const next = document.getElementById('btn-next');
+  const note = document.getElementById('foot-note');
+
+  function render() {
+    slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+    dots.forEach((d,i)=>{ d.classList.toggle('active',i===cur); d.classList.toggle('done',i<cur); });
+    prev.style.display = cur===0 ? 'none' : '';
+    next.textContent = cur===3 ? '开始下载 ↓' : '下一步';
+    note.textContent = '第 ' + (cur+1) + ' 步 / 共 4 步';
+  }
+  prev.addEventListener('click',()=>{ if(cur>0){cur--;render();} });
+  next.addEventListener('click',()=>{
+    if (cur < 3) { cur++; render(); return; }
+    // 下载：GitHub Releases 直链（部署时替换 ljw1234100）
+    const url = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.0/Scout-1.0.0-Setup-x64.exe';
+    const a = document.createElement('a'); a.href=url; a.download=''; document.body.appendChild(a); a.click(); a.remove();
+    note.textContent = '已开始下载，若未开始请检查浏览器拦截。';
+  });
+  render();
+</script>
+</body>
+</html>

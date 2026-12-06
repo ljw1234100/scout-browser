@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scout — AI 替你先探路</title>
+<meta name="description" content="Scout 是一款 AI 浏览器。说一句话，Atlas 就会替你打开网页、操作、整理结果。个人开发者作品，免费使用。" />
+<style>
+  :root{
+    --bg:#f5faf8; --paper:#ffffff; --ink:#17324d; --ink-2:#46617a; --muted:#7a94a8;
+    --line:#dfeae6; --blue:#2f7fd1; --blue-soft:#e8f2fc; --green:#2fa982; --green-soft:#e4f6ee;
+    --shadow:0 2px 12px rgba(25,70,90,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:.2px}
+  .brand-mark{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center}
+  .brand-mark svg{width:17px;height:17px}
+  .nav-links{margin-left:auto;display:flex;gap:26px;font-size:13.5px;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .16s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--green);color:#fff;padding:10px 20px}
+  .btn-primary:hover{background:#268f6d}
+  .btn-outline{background:var(--paper);color:var(--ink);border-color:var(--line);padding:9px 18px}
+  .btn-outline:hover{border-color:var(--green)}
+  .btn-nav{margin-left:20px;padding:8px 16px;font-size:13px}
+
+  /* Hero：左文右图，克制 */
+  .hero{padding:72px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--green);background:var(--green-soft);border-radius:999px;padding:5px 13px;margin-bottom:20px}
+  .tag i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .hero h1{font-size:clamp(34px,4.4vw,50px);line-height:1.2;letter-spacing:-.5px;font-weight:650}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .slogan{font-size:17px;color:var(--blue);margin-top:12px;font-weight:500}
+  .lead{color:var(--ink-2);font-size:15px;margin-top:20px;max-width:520px}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .cta .btn{padding:12px 24px;font-size:14.5px}
+  .meta{margin-top:16px;font-size:12px;color:var(--muted)}
+  .hero-shot{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(25,70,90,.10)}
+  .hero-shot img{width:100%;display:block}
+
+  /* 数据条 */
+  .facts{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .fact{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .fact b{font-size:24px;color:var(--green);font-weight:650;display:block}
+  .fact span{font-size:12.5px;color:var(--muted);margin-top:4px;display:block}
+
+  section{padding:72px 0}
+  .sec-head{margin-bottom:38px}
+  .kicker{font-size:12px;color:var(--green);font-weight:600;letter-spacing:1.5px}
+  .sec-head h2{font-size:clamp(25px,3.2vw,34px);margin-top:8px;font-weight:650;letter-spacing:-.3px}
+  .sec-head p{color:var(--ink-2);margin-top:12px;font-size:14.5px;max-width:700px}
+
+  /* 功能：左图右文交错 */
+  .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:64px}
+  .feature-row:nth-child(even) .feature-visual{order:2}
+  .feature-visual img{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:block}
+  .feature-copy h3{font-size:21px;margin-bottom:12px;font-weight:600}
+  .feature-copy p{color:var(--ink-2);font-size:14px;line-height:1.85}
+  .feature-copy ul{list-style:none;margin-top:16px}
+  .feature-copy li{font-size:13.5px;color:var(--ink-2);padding:6px 0 6px 22px;position:relative}
+  .feature-copy li::before{content:'—';position:absolute;left:0;color:var(--green)}
+
+  /* 场景 */
+  .scenes{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .scene{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg)}
+  .scene .n{font-size:11px;color:var(--green);font-weight:600;letter-spacing:1px}
+  .scene h4{font-size:15px;margin:10px 0 8px;font-weight:600}
+  .scene p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* 视频 */
+  .video-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .video-box video{width:100%;display:block}
+  .video-cap{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* FAQ */
+  .faq-list{max-width:760px}
+  .faq{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq:last-child{border-bottom:none}
+  .faq h4{font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600}
+  .faq h4::before{content:'+';color:var(--green);font-weight:400;font-size:18px;width:16px}
+  .faq.open h4::before{content:'−'}
+  .faq p{font-size:13.5px;color:var(--ink-2);margin-top:10px;padding-left:26px;display:none}
+  .faq.open p{display:block}
+
+  /* 下载 */
+  .download{background:linear-gradient(180deg,var(--green-soft),transparent);border-top:1px solid var(--line)}
+  .dl-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:44px;text-align:center;max-width:700px;margin:0 auto;box-shadow:var(--shadow)}
+  .dl-card h2{font-size:28px;margin-bottom:12px}
+  .dl-card p{color:var(--ink-2);font-size:14px}
+  .dl-card .btn{margin-top:24px;padding:13px 32px;font-size:15px}
+  .dl-note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.9}
+
+  /* 页脚 */
+  footer{background:var(--paper);border-top:1px solid var(--line);padding:40px 0 30px;font-size:12.5px;color:var(--muted)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:26px}
+  .foot-grid h5{font-size:13px;color:var(--ink);margin-bottom:12px;font-weight:600}
+  .foot-grid p,.foot-grid a{display:block;font-size:12.5px;line-height:1.9}
+  .foot-grid a:hover{color:var(--green)}
+  .copyright{text-align:center;border-top:1px solid var(--line);padding-top:20px;font-size:12px}
+
+  @media(max-width:800px){
+    .hero-grid,.feature-row,.foot-grid{grid-template-columns:1fr;gap:28px}
+    .feature-row:nth-child(even) .feature-visual{order:0}
+    .facts-grid{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13" r="7.5" stroke="#fff" stroke-width="2.2"/><circle cx="18.2" cy="5.8" r="2.6" fill="#fff"/></svg></span>Scout</div>
+  <nav class="nav-links">
+    <a href="#features">它能做什么</a><a href="#scenes">使用场景</a><a href="#video">演示</a><a href="#faq">常见问题</a><a href="feedback.html">反馈</a>
+  </nav>
+  <a href="install.html" class="btn btn-primary btn-nav">下载</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="tag"><i></i>个人开发者作品 · 免费 · 无广告</div>
+    <h1>让 AI <em>替你先探路</em></h1>
+    <div class="slogan">Scout · 由 Atlas 驱动</div>
+    <p class="lead">Scout 不是一个聊天窗。你说出目标，它会自己打开网页、阅读内容、点击操作，再把整理好的结果交给你。整个过程你看得见——每一思考、每一步操作都按时间顺序摆在眼前。</p>
+    <div class="cta">
+      <a href="install.html" class="btn btn-primary">下载 Windows 版</a>
+      <a href="#video" class="btn btn-outline">观看演示</a>
+    </div>
+    <div class="meta">Windows 10/11 · 约 86 MB · 需本机 opencode（应用自动检测安装）</div>
+  </div>
+  <div class="hero-shot"><img src="assets/workbench.png" alt="Scout 工作台界面" /></div>
+</div></div>
+
+<div class="facts"><div class="wrap facts-grid">
+  <div class="fact"><b>15</b><span>个浏览器自动化工具</span></div>
+  <div class="fact"><b>3</b><span>个任务可同时运行</span></div>
+  <div class="fact"><b>0</b><span>数据上传到服务器</span></div>
+  <div class="fact"><b>¥0</b><span>永久免费</span></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head"><div class="kicker">能力</div><h2>不只是回答，而是把事做完</h2><p>Atlas 通过本机 opencode 调用免费模型，配合 Scout 的浏览器工具链，形成「侦察 → 操作 → 汇报」的完整闭环。</p></div>
+
+  <div class="feature-row">
+    <div class="feature-visual"><img src="assets/workbench.png" alt="工作台" /></div>
+    <div class="feature-copy">
+      <h3>一句话下达任务</h3>
+      <p>在工作台输入「帮我对比三款耳机的价格与评价」，Atlas 会自己拆解任务：打开搜索、逐个查看商品页、提取参数、汇总成对比结论。你不需要告诉它点哪个按钮。</p>
+      <ul>
+        <li>自动识别意图：陈述句走对话，动作句走任务</li>
+        <li>深度思考可开关，思考内容可展开回看</li>
+        <li>支持 @ 引用已打开的标签页作为上下文</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-visual"><img src="assets/settings.png" alt="任务时间线" /></div>
+    <div class="feature-copy">
+      <h3>全过程时间线，不是黑箱</h3>
+      <p>执行时你会看到一条按时间排序的流：第几秒在思考、第几秒打开了哪个网页、读到了什么、下一步决定做什么。每一步都有序号和耗时，随时可以往上翻看历史。</p>
+      <ul>
+        <li>思考、操作、输出混排在一条时间线，不分散在多个面板</li>
+        <li>真流式显示：文字边生成边出现，不用等整段完成</li>
+        <li>同一任务的标签页用相同颜色标记，一眼分清归属</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-visual"><img src="assets/pet-work.png" alt="线条小狗桌宠" /></div>
+    <div class="feature-copy">
+      <h3>一只会看进度的小狗</h3>
+      <p>桌宠会显示 Scout 当前在做什么：任务开始时它去「上班」，完成时开心庆祝，你摸摸头它会回应，右键喂食有动画，双击让它出去探索，长时间不理它就睡觉。</p>
+      <ul>
+        <li>内置线条小狗 GIF 素材，随安装包分发，不依赖外部文件</li>
+        <li>可在设置里选择小白、小鸡毛等多只宠物</li>
+        <li>透明置顶、可拖动、可随时隐藏</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-visual"><img src="assets/settings.png" alt="设置界面" /></div>
+    <div class="feature-copy">
+      <h3>设置清爽，数据在你手上</h3>
+      <p>设置分为通用、用户、妙招、桌宠、更新五个模块，竖排导航。收藏夹、任务记录、自定义妙招全部保存在本机，不上传任何服务器。</p>
+      <ul>
+        <li>网页收藏夹：收藏当前页，点击即开</li>
+        <li>妙招：分「任务」「聊天」两类，可自定义提示词模板</li>
+        <li>新版本通过 GitHub Releases 自动检查并下载</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="scenes" class="scenes"><div class="wrap">
+  <div class="sec-head"><div class="kicker">场景</div><h2>拿它来做这些事</h2><p>以下是 Scout 真实擅长的工作类型。它不保证每个网站都完美兼容，但会在失败时告诉你原因。</p></div>
+  <div class="scene-grid">
+    <div class="scene"><div class="n">01 / 调研</div><h4>资料搜集与整理</h4><p>搜索一个关键词，打开多个结果页，提取关键信息并附上来源链接，整理成结构化清单。</p></div>
+    <div class="scene"><div class="n">02 / 对比</div><h4>竞品与价格对比</h4><p>让 Atlas 打开几个商品或产品页，逐项读取参数、价格、评价，输出对比表格和结论。</p></div>
+    <div class="scene"><div class="n">03 / 阅读</div><h4>长文总结</h4><p>把一篇长文章或文档交给它，通读后输出核心观点、关键数据和对你最有用的几点。</p></div>
+    <div class="scene"><div class="n">04 / 辅助</div><h4>结合文档写代码</h4><p>打开相关 API 文档，针对你的问题给出可直接运行的示例代码，减少翻文档的时间。</p></div>
+    <div class="scene"><div class="n">05 / 重复劳动</div><h4>批量网页操作</h4><p>在多个页面重复执行相同的查询、筛选、记录动作，把机械劳动交给 Atlas。</p></div>
+    <div class="scene"><div class="n">06 / 陪护</div><h4>桌宠陪你工作</h4><p>小狗在桌面角落显示任务进度，闲置时会自己探索，让等待过程不那么无聊。</p></div>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <div class="sec-head"><div class="kicker">演示</div><h2>看它实际跑一遍</h2><p>真实应用界面录制 · 原创代码生成配乐 · 无第三方素材</p></div>
+  <div class="video-box"><video controls poster="assets/workbench.png" preload="metadata"><source src="assets/scout-promo.mp4" type="video/mp4" />你的浏览器不支持视频播放。</video></div>
+  <div class="video-cap">视频展示的功能均可在 Scout 1.0.0 中找到。</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><div class="kicker">常见问题</div><h2>你可能想知道的</h2></div>
+  <div class="faq-list">
+    <div class="faq"><h4>Scout 收费吗？</h4><p>完全免费。个人开发者作品，没有广告、没有内购、没有账号系统。模型调用走本机 opencode 的免费通道。</p></div>
+    <div class="faq"><h4>为什么要装 opencode？</h4><p>opencode.ai 的免费模型只允许官方客户端调用，外部直连会被限流。Scout 会自动拉起本机的 opencode 服务，通过它调用模型。首次启动时若未安装，应用会静默安装；版本过低会自动升级。你不需要手动配置。</p></div>
+    <div class="faq"><h4>安装时 Windows 提示"未知发布者"怎么办？</h4><p>因为安装包未购买 Windows 代码签名证书（个人开发者，证书费用高昂），SmartScreen 会提示未知发布者。选择「更多信息 → 仍要运行」即可。下载页提供了 SHA-256 校验值，可自行验证文件完整性。</p></div>
+    <div class="faq"><h4>我的数据会被上传吗？</h4><p>不会。设置、收藏夹、任务记录、妙招全部保存在本机。唯一的对外请求是：模型推理（经本机 opencode 发往官方服务）和检查新版本（GitHub Releases）。没有统计、埋点或账号系统。</p></div>
+    <div class="faq"><h4>任务失败了怎么办？</h4><p>Atlas 遇到登录、支付、复杂验证码等情况会主动停下并说明原因，交给你手动处理。你也可以随时点"停止"中断任务。执行过程会显示失败步骤和原因，方便你换个说法重试。</p></div>
+    <div class="faq"><h4>桌宠素材的版权？</h4><p>线条小狗 GIF 来自开源项目 LineDogPet（Copyright © 2024 楚明昊），按其 LICENSE 采用 Apache License 2.0 使用并保留声明。详见页脚的第三方声明与 NOTICE.txt。</p></div>
+  </div>
+</div></section>
+
+<section class="download"><div class="wrap">
+  <div class="dl-card">
+    <div class="tag" style="margin-bottom:14px"><i></i>Scout 1.0.0 · Windows x64</div>
+    <h2>准备好让它先探路了吗？</h2>
+    <p>下载页会先介绍功能，确认后再开始。安装包约 86 MB，含桌宠素材。</p>
+    <a href="install.html" class="btn btn-primary">获取 Scout</a>
+    <div class="dl-note">个人开发者作品 · 无 Windows 签名 · 无需注册账号<br>更新通过 GitHub Releases 自动分发</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:12px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13" r="7.5" stroke="#fff" stroke-width="2.2"/><circle cx="18.2" cy="5.8" r="2.6" fill="#fff"/></svg></span>Scout</div>
+      <p>AI 替你先探路。<br>由个人开发者独立开发与维护。</p>
+    </div>
+    <div><h5>产品</h5><a href="#features">功能</a><a href="#scenes">场景</a><a href="install.html">下载</a><a href="#faq">常见问题</a></div>
+    <div><h5>关于</h5><a href="privacy.html">隐私政策</a><a href="feedback.html">意见反馈</a><a href="NOTICE.txt">第三方声明</a><a href="LICENSE-APACHE-2.0.txt">Apache 2.0</a></div>
+  </div>
+  <div class="copyright">© 2026 Scout · 个人开发者作品 · 桌宠素材来自 LineDogPet（Apache License 2.0，© 2024 楚明昊）</div>
+</div></footer>
+
+<script>
+  document.querySelectorAll('.faq h4').forEach(h=>{
+    h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
