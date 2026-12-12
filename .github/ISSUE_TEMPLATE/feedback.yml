@@ -1,0 +1,60 @@
+name: 意见反馈
+description: 提交 Bug、建议或想要的功能
+title: "[反馈] "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！Scout 是个人开发者作品，我会阅读每一条反馈。
+        无需注册账号，可以直接提交。
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 反馈类型
+      options:
+        - Bug（功能异常）
+        - 功能建议
+        - 使用体验
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 请描述你做了什么、期望什么、实际发生了什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤（如果是 Bug）
+      placeholder: |
+        1. 打开...
+        2. 输入...
+        3. 看到...
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Scout 版本
+      placeholder: "例如 1.0.0（可在设置 → 更新 查看）"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: 系统版本
+      options:
+        - Windows 11
+        - Windows 10
+        - 其他
+    validations:
+      required: false
