@@ -43,7 +43,20 @@
   .slide li i { color:var(--blue); font-style:normal; }
   .slide img { max-width:100%; border:1px solid var(--line); border-radius:12px; margin-top:20px; display:block; }
   .hash-box { margin-top:18px; padding:14px; border:1px solid var(--line); border-radius:10px; background:rgba(25,70,90,.05); font-family:Consolas,monospace; font-size:11.5px; word-break:break-all; color:var(--muted); }
+  .dl-sources { display:flex; gap:12px; margin-top:18px; }
+  .dl-src { flex:1; display:flex; flex-direction:column; gap:4px; padding:16px; border:1px solid var(--line); border-radius:11px; background:var(--paper); transition:border-color .15s,transform .15s; }
+  .dl-src:hover { border-color:var(--green); transform:translateY(-2px); }
+  .dl-src.primary { border-color:var(--green); background:var(--green-soft); }
+  .dl-src b { font-size:14.5px; color:var(--ink); }
+  .dl-src span { font-size:11.5px; color:var(--muted); }
   .warn { margin-top:16px; padding:14px 16px; border-left:3px solid #ffbd44; background:rgba(255,189,68,.08); font-size:12.5px; color:#8a6a20; line-height:1.8; }
+
+  .mirror-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px; }
+  .mirror-label { font-size:12px; color:var(--muted); }
+  .mirror-btn { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:8px; padding:6px 12px; font-size:12px; cursor:pointer; font-family:inherit; transition:all .15s; }
+  .mirror-btn:hover { border-color:var(--blue); color:var(--blue); }
+  .mirror-btn.active { border-color:var(--blue); background:rgba(77,159,255,.12); color:var(--blue); }
+  .mirror-hint { margin-top:10px; font-size:12px; color:var(--muted); }
 
   .panel-foot { display:flex; align-items:center; gap:12px; padding:18px 38px; border-top:1px solid var(--line); background:rgba(25,70,90,.04); }
   .foot-note { font-size:12px; color:var(--muted); }
@@ -118,9 +131,17 @@
     <div class="slide" data-slide="3">
       <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v14M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></div>
       <h2>准备下载</h2>
-      <p>安装包约 95 MB（含桌宠素材），Windows 10/11 x64。下载为 GitHub Releases 直链。</p>
+      <p>安装包 85.2 MB（含桌宠素材），Windows 10/11 x64。默认走国内加速线路，下载慢可随时换线。</p>
+      <div class="mirror-row" id="mirror-row">
+        <span class="mirror-label">下载线路</span>
+        <button class="mirror-btn active" data-mirror="hk">国内加速 A</button>
+        <button class="mirror-btn" data-mirror="top">国内加速 B</button>
+        <button class="mirror-btn" data-mirror="pro">国内加速 C</button>
+        <button class="mirror-btn" data-mirror="gh">GitHub 官方</button>
+      </div>
+      <p class="mirror-hint" id="mirror-hint">当前：国内加速 A（实测最快）。若速度慢或中断，点上方按钮换一条线路。</p>
       <div class="hash-box" id="hash-box">SHA-256: f5ed582126647751a681578dcb59fcc4ea7beb5e8c21b222941454fd9dbaddd6<br>文件名: Scout-1.0.0-Setup-x64.exe · 大小: 89325749 字节</div>
-      <p style="margin-top:14px;font-size:12.5px">如浏览器拦截下载，请允许并保持网络连接。</p>
+      <p style="margin-top:14px;font-size:12.5px">两个源是同一个安装包，SHA-256 相同。下载慢时可换另一个源。</p>
     </div>
 
   </div>
@@ -134,6 +155,37 @@
 <footer>Scout · 个人开发者作品 · AI 替你先探路</footer>
 
 <script>
+  // 安装包直链：GitHub Releases 官方地址，加速线路为其反向代理
+  const GH_URL = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.0/Scout-1.0.0-Setup-x64.exe';
+  const MIRRORS = {
+    hk:  { label: '国内加速 A', url: 'https://hk.gh-proxy.com/' + GH_URL },
+    top: { label: '国内加速 B', url: 'https://ghfast.top/' + GH_URL },
+    pro: { label: '国内加速 C', url: 'https://gh-proxy.com/' + GH_URL },
+    gh:  { label: 'GitHub 官方', url: GH_URL }
+  };
+  let mirror = 'hk';
+
+  const mirrorRow = document.getElementById('mirror-row');
+  const mirrorHint = document.getElementById('mirror-hint');
+  mirrorRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.mirror-btn');
+    if (!btn) return;
+    mirror = btn.dataset.mirror;
+    mirrorRow.querySelectorAll('.mirror-btn').forEach(b => b.classList.toggle('active', b === btn));
+    mirrorHint.textContent = mirror === 'gh'
+      ? '当前：GitHub 官方。国内直连 github.com 通常很慢甚至完全不通，建议切回加速线路。'
+      : '当前：' + MIRRORS[mirror].label + '。若速度慢或中断，点上方按钮换一条线路。';
+  });
+
+  function startDownload() {
+    const a = document.createElement('a');
+    a.href = MIRRORS[mirror].url;
+    a.download = 'Scout-1.0.0-Setup-x64.exe';
+    a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    note.textContent = '已从「' + MIRRORS[mirror].label + '」开始下载，若未开始请检查浏览器拦截。';
+  }
+
   let cur = 0;
   const slides = document.querySelectorAll('.slide');
   const dots = document.querySelectorAll('.step-dot');
@@ -151,10 +203,7 @@
   prev.addEventListener('click',()=>{ if(cur>0){cur--;render();} });
   next.addEventListener('click',()=>{
     if (cur < 3) { cur++; render(); return; }
-    // 下载：GitHub Releases 直链（部署时替换 ljw1234100）
-    const url = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.0/Scout-1.0.0-Setup-x64.exe';
-    const a = document.createElement('a'); a.href=url; a.download=''; document.body.appendChild(a); a.click(); a.remove();
-    note.textContent = '已开始下载，若未开始请检查浏览器拦截。';
+    startDownload();
   });
   render();
 </script>
