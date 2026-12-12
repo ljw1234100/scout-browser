@@ -78,7 +78,7 @@
 </div></header>
 
 <div class="hero">
-  <h1>下载 Scout 1.0.0</h1>
+  <h1>下载 Scout 1.0.1</h1>
   <p>用一分钟了解它，再决定要不要装。整个过程不收集你任何信息。</p>
   <div class="steps">
     <span class="step-dot active" data-s="0"><i>1</i>介绍</span><span class="step-line"></span>
@@ -140,7 +140,7 @@
         <button class="mirror-btn" data-mirror="gh">GitHub 官方</button>
       </div>
       <p class="mirror-hint" id="mirror-hint">当前：高速线路（魔搭 CDN，实测 5 秒下完）。若速度慢或中断，点上方按钮换一条线路。</p>
-      <div class="hash-box" id="hash-box">SHA-256: f5ed582126647751a681578dcb59fcc4ea7beb5e8c21b222941454fd9dbaddd6<br>文件名: Scout-1.0.0-Setup-x64.exe · 大小: 89325749 字节</div>
+      <div class="hash-box" id="hash-box">SHA-256: 0e42d5f19050b91a9f90fc746f157b65a845b0af7fc9fa112510107e3dedf6a3<br>文件名: Scout-1.0.1-Setup-x64.exe · 大小: 89325859 字节</div>
       <p style="margin-top:14px;font-size:12.5px">两个源是同一个安装包，SHA-256 相同。下载慢时可换另一个源。</p>
     </div>
 
@@ -156,8 +156,8 @@
 
 <script>
   // 安装包直链：GitHub Releases 官方地址，加速线路为其反向代理
-  const GH_URL = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.0/Scout-1.0.0-Setup-x64.exe';
-  const MS_URL = 'https://www.modelscope.cn/datasets/Lkj13542828560/scout-browser/resolve/master/Scout-1.0.0-Setup-x64.exe';
+  const GH_URL = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.1/Scout-1.0.1-Setup-x64.exe';
+  const MS_URL = 'https://www.modelscope.cn/datasets/Lkj13542828560/scout-browser/resolve/master/Scout-1.0.1-Setup-x64.exe';
   const MIRRORS = {
     ms:  { label: '高速线路', url: MS_URL },
     hk:  { label: '国内加速 A', url: 'https://hk.gh-proxy.com/' + GH_URL },
@@ -185,7 +185,7 @@
   function startDownload() {
     const a = document.createElement('a');
     a.href = MIRRORS[mirror].url;
-    a.download = 'Scout-1.0.0-Setup-x64.exe';
+    a.download = 'Scout-1.0.1-Setup-x64.exe';
     a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
     note.textContent = '已从「' + MIRRORS[mirror].label + '」开始下载，若未开始请检查浏览器拦截。';
