@@ -131,15 +131,15 @@
     <div class="slide" data-slide="3">
       <div class="slide-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v14M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></div>
       <h2>准备下载</h2>
-      <p>安装包 85.2 MB（含桌宠素材），Windows 10/11 x64。默认走国内加速线路，下载慢可随时换线。</p>
+      <p>安装包 85.2 MB（含桌宠素材），Windows 10/11 x64。默认走高速线路，实测 5 秒下完，慢可随时换线。</p>
       <div class="mirror-row" id="mirror-row">
         <span class="mirror-label">下载线路</span>
-        <button class="mirror-btn active" data-mirror="hk">国内加速 A</button>
+        <button class="mirror-btn active" data-mirror="ms">高速线路</button>
+        <button class="mirror-btn" data-mirror="hk">国内加速 A</button>
         <button class="mirror-btn" data-mirror="top">国内加速 B</button>
-        <button class="mirror-btn" data-mirror="pro">国内加速 C</button>
         <button class="mirror-btn" data-mirror="gh">GitHub 官方</button>
       </div>
-      <p class="mirror-hint" id="mirror-hint">当前：国内加速 A（实测最快）。若速度慢或中断，点上方按钮换一条线路。</p>
+      <p class="mirror-hint" id="mirror-hint">当前：高速线路（魔搭 CDN，实测 5 秒下完）。若速度慢或中断，点上方按钮换一条线路。</p>
       <div class="hash-box" id="hash-box">SHA-256: f5ed582126647751a681578dcb59fcc4ea7beb5e8c21b222941454fd9dbaddd6<br>文件名: Scout-1.0.0-Setup-x64.exe · 大小: 89325749 字节</div>
       <p style="margin-top:14px;font-size:12.5px">两个源是同一个安装包，SHA-256 相同。下载慢时可换另一个源。</p>
     </div>
@@ -157,13 +157,14 @@
 <script>
   // 安装包直链：GitHub Releases 官方地址，加速线路为其反向代理
   const GH_URL = 'https://github.com/ljw1234100/scout-browser/releases/download/v1.0.0/Scout-1.0.0-Setup-x64.exe';
+  const MS_URL = 'https://www.modelscope.cn/datasets/Lkj13542828560/scout-browser/resolve/master/Scout-1.0.0-Setup-x64.exe';
   const MIRRORS = {
+    ms:  { label: '高速线路', url: MS_URL },
     hk:  { label: '国内加速 A', url: 'https://hk.gh-proxy.com/' + GH_URL },
     top: { label: '国内加速 B', url: 'https://ghfast.top/' + GH_URL },
-    pro: { label: '国内加速 C', url: 'https://gh-proxy.com/' + GH_URL },
     gh:  { label: 'GitHub 官方', url: GH_URL }
   };
-  let mirror = 'hk';
+  let mirror = 'ms';
 
   const mirrorRow = document.getElementById('mirror-row');
   const mirrorHint = document.getElementById('mirror-hint');
@@ -172,9 +173,13 @@
     if (!btn) return;
     mirror = btn.dataset.mirror;
     mirrorRow.querySelectorAll('.mirror-btn').forEach(b => b.classList.toggle('active', b === btn));
-    mirrorHint.textContent = mirror === 'gh'
-      ? '当前：GitHub 官方。国内直连 github.com 通常很慢甚至完全不通，建议切回加速线路。'
-      : '当前：' + MIRRORS[mirror].label + '。若速度慢或中断，点上方按钮换一条线路。';
+    if (mirror === 'gh') {
+      mirrorHint.textContent = '当前：GitHub 官方。国内直连 github.com 通常很慢甚至完全不通，建议切回其他线路。';
+    } else if (mirror === 'ms') {
+      mirrorHint.textContent = '当前：高速线路（魔搭 CDN，实测 5 秒下完）。若速度慢或中断，点上方按钮换一条线路。';
+    } else {
+      mirrorHint.textContent = '当前：' + MIRRORS[mirror].label + '。若速度慢或中断，点上方按钮换一条线路。';
+    }
   });
 
   function startDownload() {
