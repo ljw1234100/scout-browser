@@ -3,8 +3,56 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Scout — AI 替你先探路</title>
-<meta name="description" content="Scout 是一款 AI 浏览器。说一句话，Atlas 就会替你打开网页、操作、整理结果。个人开发者作品，免费使用。" />
+<title>Scout AI 浏览器 — 说一句话，AI 替你操作网页</title>
+<meta name="description" content="Scout 是一款免费的 AI 浏览器（Windows 10/11）。说一句话，Atlas 就会自动打开网页、搜索比价、读取内容、整理成表，全过程都看得见。个人开发者作品，无广告，数据不上传服务器。" />
+<meta name="keywords" content="AI浏览器,AI 浏览器,自动操作网页,浏览器自动化,AI比价,自动搜集资料,AI助手,免费AI工具,Scout,Atlas" />
+<meta name="author" content="Scout" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://scout-browser.pages.dev/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Scout" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="Scout AI 浏览器 — 说一句话，AI 替你操作网页" />
+<meta property="og:description" content="免费的 AI 浏览器：说一句话，Atlas 自动打开网页、搜索比价、读取内容、整理成表，全过程可见。" />
+<meta property="og:url" content="https://scout-browser.pages.dev/" />
+<meta property="og:image" content="https://scout-browser.pages.dev/assets/og-image.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Scout AI 浏览器 — 说一句话，AI 替你操作网页" />
+<meta name="twitter:description" content="免费的 AI 浏览器：说一句话，Atlas 自动打开网页、搜索比价、读取内容、整理成表，全过程可见。" />
+<meta name="twitter:image" content="https://scout-browser.pages.dev/assets/og-image.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Scout",
+  "alternateName": "Scout AI 浏览器",
+  "applicationCategory": "BrowserApplication",
+  "applicationSubCategory": "AI Browser",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "免费的 AI 浏览器。说一句话，Atlas 自动打开网页、搜索比价、读取内容、整理成表，思考与操作过程按时间线完整可见。",
+  "url": "https://scout-browser.pages.dev/",
+  "downloadUrl": "https://scout-browser.pages.dev/install.html",
+  "screenshot": "https://scout-browser.pages.dev/assets/workbench.png",
+  "inLanguage": "zh-CN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY",
+    "availability": "https://schema.org/InStock"
+  },
+  "featureList": [
+    "自然语言驱动网页操作",
+    "多标签任务并行执行",
+    "思考与工具调用时间线可见",
+    "数据本地存储不上传",
+    "线条小狗桌宠"
+  ]
+}
+</script>
+
 <style>
   :root{
     --bg:#f5faf8; --paper:#ffffff; --ink:#17324d; --ink-2:#46617a; --muted:#7a94a8;
@@ -82,6 +130,8 @@
   .video-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
   .video-box video{width:100%;display:block}
   .video-cap{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+  .site-update-note{max-width:940px;margin:16px auto 0;padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:var(--green-soft);font-size:12.5px;color:var(--ink-2);text-align:center}
+  .site-update-note b{color:var(--green)}
 
   /* FAQ */
   .faq-list{max-width:760px}
@@ -122,7 +172,7 @@
 <header><div class="wrap nav">
   <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13" r="7.5" stroke="#fff" stroke-width="2.2"/><circle cx="18.2" cy="5.8" r="2.6" fill="#fff"/></svg></span>Scout</div>
   <nav class="nav-links">
-    <a href="#features">它能做什么</a><a href="#scenes">使用场景</a><a href="#video">演示</a><a href="#faq">常见问题</a><a href="feedback.html">反馈</a>
+    <a href="#features">它能做什么</a><a href="#scenes">使用场景</a><a href="#video">演示</a><a href="#faq">常见问题</a><a href="forum/">论坛</a>
   </nav>
   <a href="install.html" class="btn btn-primary btn-nav">下载</a>
 </div></header>
@@ -131,7 +181,7 @@
   <div>
     <div class="tag"><i></i>个人开发者作品 · 免费 · 无广告</div>
     <h1>让 AI <em>替你先探路</em></h1>
-    <div class="slogan">Scout · 由 Atlas 驱动</div>
+    <div class="slogan">Scout · 免费的 AI 浏览器 · 由 Atlas 驱动</div>
     <p class="lead">Scout 不是一个聊天窗。你说出目标，它会自己打开网页、阅读内容、点击操作，再把整理好的结果交给你。整个过程你看得见——每一思考、每一步操作都按时间顺序摆在眼前。</p>
     <div class="cta">
       <a href="install.html" class="btn btn-primary">下载 Windows 版</a>
@@ -220,7 +270,10 @@
 <section id="video"><div class="wrap">
   <div class="sec-head"><div class="kicker">演示</div><h2>看它实际跑一遍</h2><p>真实应用界面录制 · 原创代码生成配乐 · 无第三方素材</p></div>
   <div class="video-box"><video controls poster="assets/workbench.png" preload="metadata"><source src="assets/scout-promo.mp4" type="video/mp4" />你的浏览器不支持视频播放。</video></div>
-  <div class="video-cap">视频展示的功能均可在 Scout 1.0.1 中找到。</div>
+  <div class="video-cap">3 分钟完整版 · 真实应用界面 · 配乐由代码原创生成</div>
+  <div class="site-update-note">
+    <b>官网小更新</b> · 宣传片已重制为 3 分钟完整版：加入开场动效、真实任务的时间线全过程、桌宠特写与收尾，桌宠描边也更清晰了。
+  </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -237,7 +290,7 @@
 
 <section class="download"><div class="wrap">
   <div class="dl-card">
-    <div class="tag" style="margin-bottom:14px"><i></i>Scout 1.0.1 · Windows x64</div>
+    <div class="tag" style="margin-bottom:14px"><i></i>Scout 1.1.0 · Windows x64</div>
     <h2>准备好让它先探路了吗？</h2>
     <p>下载页会先介绍功能，确认后再开始。安装包 85.2 MB，含桌宠素材，高速线路约 3 秒下完。</p>
     <a href="install.html" class="btn btn-primary">获取 Scout</a>
@@ -252,7 +305,7 @@
       <p>AI 替你先探路。<br>由个人开发者独立开发与维护。</p>
     </div>
     <div><h5>产品</h5><a href="#features">功能</a><a href="#scenes">场景</a><a href="install.html">下载</a><a href="#faq">常见问题</a></div>
-    <div><h5>关于</h5><a href="privacy.html">隐私政策</a><a href="feedback.html">意见反馈</a><a href="NOTICE.txt">第三方声明</a><a href="LICENSE-APACHE-2.0.txt">Apache 2.0</a></div>
+    <div><h5>关于</h5><a href="privacy.html">隐私政策</a><a href="forum/">用户论坛</a><a href="NOTICE.txt">第三方声明</a><a href="LICENSE-APACHE-2.0.txt">Apache 2.0</a></div>
   </div>
   <div class="copyright">© 2026 Scout · 个人开发者作品 · 桌宠素材来自 LineDogPet（Apache License 2.0，© 2024 楚明昊）</div>
 </div></footer>
